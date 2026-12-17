@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrilhasBoard — Organizador de Estudos Frontend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__content">
+      <div>
+        <span class="badge">Projeto Frontend</span>
+        <h1>TrilhasBoard</h1>
+        <p class="subtitle">Organize suas metas, exercícios e entregas do dia a dia.</p>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span id="statsText">0 de 0 concluídas</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card form-card" aria-label="Adicionar nova tarefa">
+      <h2>Nova tarefa de estudo</h2>
+      <form id="taskForm" class="task-form">
+        <div class="form-group flex-grow">
+          <label for="taskTitle">Título ou atividade</label>
+          <input
+            type="text"
+            id="taskTitle"
+            placeholder="Ex.: Praticar Flexbox e Grid no CSS"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="taskCategory">Categoria</label>
+          <select id="taskCategory">
+            <option value="HTML/CSS">HTML/CSS</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Git & Deploy">Git & Deploy</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="card list-card" aria-label="Lista de tarefas">
+      <div class="list-header">
+        <div class="filters" role="group" aria-label="Filtrar tarefas">
+          <button type="button" class="filter-btn active" data-filter="all">Todas</button>
+          <button type="button" class="filter-btn" data-filter="pending">Pendentes</button>
+          <button type="button" class="filter-btn" data-filter="completed">Concluídas</button>
+        </div>
+        <button type="button" id="clearCompletedBtn" class="btn btn--ghost">
+          Limpar concluídas
+        </button>
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state">
+        Nenhuma tarefa encontrada por aqui. Adicione uma meta acima para começar!
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__content">
+      <small>Desenvolvido com HTML5, CSS3 e JavaScript puro • Dados salvos localmente no navegador.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
